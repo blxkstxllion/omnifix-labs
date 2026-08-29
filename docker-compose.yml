@@ -1,0 +1,85 @@
+# Single-maintainer portfolio project - no CI/CD pipeline, so unlike Shop Keeper's
+# GHCR-image deploy model, `api`/`frontend` are built directly from source here
+# (both locally and on the VPS via `docker compose up -d --build`).
+#
+#   docker compose up -d --build
+#
+# The frontend joins the external `public-web` network (create once with
+# `docker network create public-web`) so the shared Caddy instance can reach it -
+# see docker-compose.caddy.yml in the Shop Keeper repo for the other half of that.
+
+name: omnifixlabs
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-omnifixlabs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set - see .env.example}
+      POSTGRES_DB: ${POSTGRES_DB:-omnifixlabs}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-omnifixlabs} -d ${POSTGRES_DB:-omnifixlabs}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [omnifixlabs-network]
+    # No host port published: only other containers on omnifixlabs-network can reach it.
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=${POSTGRES_DB:-omnifixlabs};Username=${POSTGRES_USER:-omnifixlabs};Password=${POSTGRES_PASSWORD:?}
+      Jwt__Secret: ${JWT_SECRET:?JWT_SECRET must be set - see .env.example}
+      Cors__AllowedOrigins__0: https://${DOMAIN:?DOMAIN must be set - see .env.example}
+      Seed__AdminEmail: ${SEED_ADMIN_EMAIL:?SEED_ADMIN_EMAIL must be set - see .env.example}
+      Seed__AdminPassword: ${SEED_ADMIN_PASSWORD:?SEED_ADMIN_PASSWORD must be set - see .env.example}
+    volumes:
+      # LocalFileStorageService writes under {ContentRoot}/storage, which resolves to
+      # /app/storage since the final Docker stage's WORKDIR is /app. Without this volume,
+      # every redeploy recreates the container filesystem from scratch and silently
+      # deletes every uploaded media asset.
+      - storage-data:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [omnifixlabs-network]
+    # Not published to the host directly - the frontend's Nginx reverse-proxies /api/*
+    # to this service; nothing outside the network needs to reach it directly.
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    # No host port published - the shared Caddy instance (docker-compose.caddy.yml in the
+    # Shop Keeper repo, its own compose project) is the sole public entry point and
+    # terminates TLS in front of this container's Nginx. The explicit alias matters: Shop
+    # Keeper's own frontend service is also just named "frontend" in its own compose
+    # project, so without an alias here, both containers would register the same
+    # "frontend" DNS name on the shared network - which one Caddy actually reached would
+    # be undefined.
+    networks:
+      omnifixlabs-network:
+      public-web:
+        aliases:
+          - omnifixlabs-frontend
+
+networks:
+  omnifixlabs-network:
+    driver: bridge
+  public-web:
+    external: true
+
+volumes:
+  postgres-data:
+  storage-data:

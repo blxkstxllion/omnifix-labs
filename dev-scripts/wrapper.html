@@ -1,0 +1,9 @@
+<!doctype html>
+<html><body style="margin:0">
+<iframe id="f" sandbox="allow-scripts" style="width:100vw;height:100vh;border:0"></iframe>
+<script>
+fetch('dist-artifact/inlined.html').then(r=>r.text()).then(html => {
+  document.getElementById('f').srcdoc = html;
+});
+</script>
+</body></html>

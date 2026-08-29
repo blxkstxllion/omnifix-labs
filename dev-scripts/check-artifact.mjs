@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+const page = await browser.newPage();
+const errors = [];
+page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+page.on('console', m => { if (m.type() === 'error') errors.push('console.error: ' + m.text()); });
+await page.goto('file:///root/omnifixlabs/frontend/dist-artifact/inlined.html');
+await page.waitForTimeout(1500);
+const rootHTML = await page.evaluate(() => document.getElementById('root')?.innerHTML?.length || 0);
+const bodyBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+console.log('root innerHTML length:', rootHTML);
+console.log('body bg:', bodyBg);
+console.log('errors:', JSON.stringify(errors, null, 2));
+await page.screenshot({ path: '/tmp/artifact-check.png' });
+await browser.close();

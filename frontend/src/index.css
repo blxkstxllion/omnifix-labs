@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap');
+@import "tailwindcss";
+
+/* ==========================================================================
+   OMNI FIX LABS — design tokens
+   Colors / Typography / Motion, exposed as Tailwind v4 theme values so they
+   are usable as utilities (bg-bg, text-ink, font-display, etc.) and as CSS
+   variables (var(--color-accent)) anywhere in the app.
+   ========================================================================== */
+@theme {
+  /* --- color: base surfaces --- */
+  --color-bg: #0a0a0c;
+  --color-surface: #131318;
+  --color-surface-2: #1b1b22;
+  --color-elevated: #202029;
+  --color-border: #2a2a34;
+  --color-border-strong: #3a3a48;
+
+  /* --- color: text --- */
+  --color-ink: #f4f3ef;
+  --color-ink-muted: #a5a3b0;
+  --color-ink-faint: #6c6a78;
+
+  /* --- color: brand + category accents --- */
+  --color-accent: #ff7a1a;
+  --color-accent-ink: #1a0e02;
+  --color-accent-soft: #ff7a1a1a;
+  --color-cyan: #3ddfd0;
+  --color-magenta: #ef5da8;
+  --color-violet: #9b8cff;
+  --color-lime: #b7e23d;
+  --color-blue: #5ba7ff;
+
+  /* --- color: state --- */
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+
+  /* --- typography --- */
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* --- motion --- */
+  --ease-lab: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-pulse-slow: pulse-slow 3.2s ease-in-out infinite;
+  --animate-float-slow: float 7.2s ease-in-out infinite;
+  --animate-float-medium: float 5.4s ease-in-out infinite;
+  --animate-float-fast: float 4s ease-in-out infinite;
+  --animate-orbit: orbit-spin 24s linear infinite;
+  --animate-orbit-reverse: orbit-spin 34s linear infinite reverse;
+  --animate-drift: drift 10s ease-in-out infinite;
+  --animate-waveform: waveform 1.6s ease-in-out infinite;
+  --animate-scroll-hint: scroll-bounce 2.2s ease-in-out infinite;
+  --animate-bg-shift: bg-shift 18s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(10px, -16px); }
+}
+@keyframes waveform {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.8; }
+  50% { transform: translateY(6px); opacity: 0.35; }
+}
+@keyframes bg-shift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(2%, -2%) scale(1.05); }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  /* Scrollbar (webkit) — kept subtle, technical */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-ink-faint); }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .btn-sweep {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.35) 48%, transparent 66%);
+    transform: translateX(-120%);
+    transition: transform 0.7s var(--ease-lab);
+    pointer-events: none;
+  }
+  .btn-sweep:hover::after {
+    transform: translateX(120%);
+  }
+  .border-glow {
+    position: relative;
+  }
+  .border-glow::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-violet), var(--color-cyan));
+    opacity: 0;
+    filter: blur(6px);
+    transition: opacity 0.3s var(--ease-lab);
+  }
+  .border-glow:hover::before {
+    opacity: 0.55;
+  }
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}

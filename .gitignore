@@ -1,0 +1,14 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/dist-artifact/
+frontend/*.local
+
+# Backend (.NET)
+backend/**/bin/
+backend/**/obj/
+
+# OS / editor
+.DS_Store
+*.swp
