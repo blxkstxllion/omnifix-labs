@@ -12,3 +12,6 @@ backend/**/obj/
 # OS / editor
 .DS_Store
 *.swp
+
+# Secrets (root .env, used by docker-compose.yml on the VPS)
+.env
