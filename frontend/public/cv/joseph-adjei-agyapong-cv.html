@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Joseph Adjei Agyapong — CV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink-muted: #55575c;
+    --rule: #d8d8d8;
+    --accent: #b4530f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 56px;
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    line-height: 1.45;
+    font-size: 14px;
+  }
+  h1 { margin: 0; font-size: 22px; letter-spacing: 0.02em; }
+  .contact { margin-top: 4px; color: var(--ink-muted); font-size: 12.5px; }
+  .contact a { color: var(--ink-muted); text-decoration: none; }
+  .headline {
+    margin-top: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h2 {
+    margin: 15px 0 6px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 1.5px solid var(--rule);
+    padding-bottom: 3px;
+  }
+  p { margin: 0 0 5px; }
+  ul { margin: 3px 0 0; padding-left: 17px; }
+  li { margin-bottom: 2px; }
+  .entry { margin-bottom: 8px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-title { font-weight: 700; }
+  .entry-meta { color: var(--ink-muted); font-size: 12px; }
+  .stack { font-size: 12px; color: var(--ink-muted); margin: 2px 0 4px; }
+  .status { font-size: 11.5px; color: var(--ink-muted); font-style: italic; margin-top: 3px; }
+  .skills-row { margin-bottom: 3px; }
+  .skills-label { font-weight: 700; }
+  a.link { color: var(--accent); }
+  @media print {
+    body { padding: 0; font-size: 11.5px; line-height: 1.35; }
+    @page { margin: 14mm 15mm; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Joseph Adjei Agyapong</h1>
+<p class="contact">
+  Accra, Greater Accra Region, Ghana · +233 50 627 9249 ·
+  <a href="mailto:josephadjeiagyapong@gmail.com">josephadjeiagyapong@gmail.com</a><br />
+  GitHub: <a class="link" href="https://github.com/blxkstxllion">github.com/blxkstxllion</a> ·
+  LinkedIn: <a class="link" href="https://www.linkedin.com/in/joseph-adjei-agyapong-2a2a18421">linkedin.com/in/joseph-adjei-agyapong-2a2a18421</a>
+</p>
+<p class="headline">Junior Software Engineer &nbsp;|&nbsp; Full-Stack Developer &nbsp;|&nbsp; AI-Native Builder</p>
+
+<h2>Professional Summary</h2>
+<p>
+  Junior software engineer and AI-native builder who independently designs and ships full-stack applications from
+  architecture through testing and deployment. Built The Shop Keeper, a multi-tenant offline-first business platform
+  with its own CI/CD pipeline, and GBC LIMS, a laboratory information system modeled on the real assay workflow used
+  in my current industrial role. Combines self-directed software engineering with a formal engineering background and
+  hands-on QA/QC, data analysis and operational experience. Seeking a Junior Software Engineer role in a
+  high-performance, AI-native environment.
+</p>
+
+<h2>Core Technical Skills</h2>
+<p class="skills-row"><span class="skills-label">Languages:</span> C#, TypeScript, JavaScript, SQL</p>
+<p class="skills-row"><span class="skills-label">Frontend:</span> React, Vite, TanStack Query, React Hook Form, Zod, Recharts, Tailwind CSS</p>
+<p class="skills-row"><span class="skills-label">Backend:</span> ASP.NET Core Web API, Clean Architecture (Domain/Application/Infrastructure/Api), MediatR (CQRS), FluentValidation, REST APIs</p>
+<p class="skills-row"><span class="skills-label">Data:</span> PostgreSQL, Entity Framework Core</p>
+<p class="skills-row"><span class="skills-label">DevOps:</span> Docker, Docker Compose, GitHub Actions, GitHub Container Registry, Git, Nginx, Caddy</p>
+<p class="skills-row"><span class="skills-label">Testing &amp; Quality:</span> Backend integration tests (SQLite through EF Core), Vitest, Testing Library, ESLint/oxlint, Husky pre-commit hooks, gitleaks, Trivy</p>
+<p class="skills-row"><span class="skills-label">AI-Native Development:</span> Claude Code (architecture, implementation, debugging, testing, refactoring, documentation), ChatGPT (prompting and planning), DeepSeek (verification), Figma Make (frontend prototyping), LMArena (comparative model evaluation for written content); independently review, test and validate all AI-generated output before adoption</p>
+<p class="skills-row"><span class="skills-label">Productivity:</span> Microsoft Excel (data recording, analysis, reporting), Word, PowerPoint</p>
+
+<h2>Projects</h2>
+
+<div class="entry">
+  <p class="entry-title">The Shop Keeper — Multi-tenant, offline-first POS and business management platform</p>
+  <p class="entry-meta"><a class="link" href="https://github.com/blxkstxllion/shopkeeper">github.com/blxkstxllion/shopkeeper</a></p>
+  <p class="stack">React, TypeScript, Vite, Tailwind CSS, TanStack Query, Zod · ASP.NET Core, MediatR/CQRS, FluentValidation · PostgreSQL, EF Core · Docker, GitHub Actions → GHCR, Caddy</p>
+  <ul>
+    <li>Designed multi-tenant isolation using EF Core global query filters applied consistently across tenant-owned entities, reducing reliance on individual query authors to remember tenant constraints.</li>
+    <li>Built an offline-first POS that queues sales during connectivity loss and synchronizes automatically once back online.</li>
+    <li>Modeled sales and inventory changes as append-only records with price/cost snapshotting at the moment of sale, preserving historical profit even after later price changes.</li>
+    <li>Wrote backend integration tests against SQLite through EF Core rather than relying only on mocks, including a regression test that reproduces and proves the fix for a real tenant-isolation bug caught this way; added frontend unit tests (Vitest, Testing Library) for critical UI logic.</li>
+    <li>Built the CI/CD pipeline: pre-commit secret scanning, GitHub Actions running lint, typecheck, both test suites, Docker builds, Trivy container scanning and gitleaks secret scanning, with versioned images promoted from staging to production through GitHub Container Registry.</li>
+    <li>Integrated Paystack subscription billing with signed webhook verification, and JWT authentication with rotating, revocable refresh tokens.</li>
+  </ul>
+  <p class="status">Status: Private beta.</p>
+</div>
+
+<div class="entry">
+  <p class="entry-title">GBC LIMS — Laboratory Information Management System for assay labs</p>
+  <p class="entry-meta"><a class="link" href="https://github.com/blxkstxllion/LIMS-software">github.com/blxkstxllion/LIMS-software</a></p>
+  <p class="stack">React, Vite · ASP.NET Core, EF Core, ASP.NET Core Identity · PostgreSQL · JWT auth</p>
+  <ul>
+    <li>Built the sample lifecycle (registration → verification → results entry → QC → certified reporting) around the real assay workflow used at Ghana Bauxite Company, where I work as an Assay Lab Technician.</li>
+    <li>Implemented QC checks that flag duplicate, standard and blank results against configured tolerances, and a Certificate of Analysis generator that builds certificates directly from verified results instead of manual assembly.</li>
+    <li>Designed role-based access (Admin, Chemist, Engineer, QA, Manager) so each role sees and approves only what its part of the workflow requires.</li>
+    <li>Wrote a backend integration test covering the full authentication flow.</li>
+  </ul>
+  <p class="status">Status: Private beta. Direct evidence of translating a real, regulated industrial workflow into working software.</p>
+</div>
+
+<div class="entry">
+  <p class="entry-title">Omni Fix Labs — Personal site and content platform with a custom admin CMS</p>
+  <p class="entry-meta"><a class="link" href="https://omnifixlabs.com">omnifixlabs.com</a></p>
+  <p class="stack">React, TypeScript, Vite, Tailwind CSS, React Router · ASP.NET Core, EF Core, PostgreSQL · Docker</p>
+  <ul>
+    <li>Modeled seven content types (software, design, CAD, audio, publications, resources, case studies) on one shared, polymorphic content schema instead of seven separate tables.</li>
+    <li>Built an admin CMS behind the public site (content management, media management, release management, download analytics).</li>
+  </ul>
+</div>
+
+<h2>Professional Experience</h2>
+
+<div class="entry">
+  <p class="entry-title">Assay Lab Technician — Ghana Bauxite Company Limited, Awaso, Ghana</p>
+  <p class="entry-meta">September 2025 – Present</p>
+  <ul>
+    <li>Perform assay analysis and materials characterization of bauxite samples (Al₂O₃, Fe₂O₃, SiO₂, TiO₂ and Loss on Ignition) for process monitoring, plus Particle Size Distribution analysis for metallurgical investigations.</li>
+    <li>Execute full sample-preparation workflows — drying, crushing, splitting, pulverizing, sieving — to produce representative sub-samples for analysis.</li>
+    <li>Maintain laboratory records and prepare Excel-based data reports for internal and external stakeholders; support QA/QC through replicate analysis, standard checks and data verification.</li>
+    <li>Use a Laboratory Information Management System for sample tracking and result entry — the direct operational context behind building GBC LIMS.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <p class="entry-title">National Service Personnel — Ghana Bauxite Company Limited, Awaso, Ghana</p>
+  <p class="entry-meta">August 2024 – July 2025</p>
+  <ul>
+    <li>Supported the full sample-preparation chain and assisted senior lab staff with XRF analysis, wet chemistry, acid digestion and LOI determination.</li>
+    <li>Supported QA/QC checks and maintained accurate, traceable sample handling and recording.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <p class="entry-title">Computer &amp; Electronics Repairer — Moses Tech Home, Kasoa, Ghana</p>
+  <p class="entry-meta">March 2022 – July 2024</p>
+  <ul>
+    <li>Diagnosed, troubleshot and repaired desktops, laptops and electronic equipment; performed component-level repairs to restore devices to operational spec.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <p class="entry-title">Science &amp; ICT Teacher — Trinity School Complex, Kasoa, Ghana</p>
+  <p class="entry-meta">September 2019 – December 2020</p>
+  <ul>
+    <li>Delivered Science and ICT lessons, building structured communication and instructional skills.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="entry">
+  <p class="entry-title">B.Sc. Materials Engineering — University of Ghana, Legon</p>
+  <p class="entry-meta">2021 – 2024</p>
+  <p class="stack">Coursework: materials characterization, mineral processing principles, metallurgical thermodynamics, quality control.</p>
+</div>
+
+<h2>Certifications</h2>
+<p>B1 English for Developers — freeCodeCamp, 2026</p>
+<p>A2 English for Developers — freeCodeCamp, 2026</p>
+
+<h2>Professional Links</h2>
+<p>
+  GitHub: <a class="link" href="https://github.com/blxkstxllion">github.com/blxkstxllion</a><br />
+  LinkedIn: <a class="link" href="https://www.linkedin.com/in/joseph-adjei-agyapong-2a2a18421">linkedin.com/in/joseph-adjei-agyapong-2a2a18421</a>
+</p>
+
+</body>
+</html>

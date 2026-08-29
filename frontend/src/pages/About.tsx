@@ -67,6 +67,7 @@ export default function About() {
           <div className="flex flex-wrap gap-3">
             <a href="https://github.com/blxkstxllion" target="_blank" rel="noreferrer" className="rounded-full border border-border-strong px-4 py-2 text-sm text-ink-muted hover:border-accent hover:text-accent">GitHub</a>
             <a href="https://www.linkedin.com/in/joseph-adjei-agyapong-2a2a18421" target="_blank" rel="noreferrer" className="rounded-full border border-border-strong px-4 py-2 text-sm text-ink-muted hover:border-accent hover:text-accent">LinkedIn</a>
+            <a href="/cv/joseph-adjei-agyapong-cv.pdf" target="_blank" rel="noreferrer" className="rounded-full border border-border-strong px-4 py-2 text-sm text-ink-muted hover:border-accent hover:text-accent">Download CV</a>
             <ButtonLink to="/contact" size="sm">Email / Contact</ButtonLink>
           </div>
         </div>
