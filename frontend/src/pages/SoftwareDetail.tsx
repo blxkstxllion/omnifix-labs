@@ -68,10 +68,26 @@ export default function SoftwareDetail() {
                 >
                   Open App
                 </a>
-              ) : (
+              ) : !item.androidDownloadUrl && !item.windowsDownloadUrl ? (
                 <span className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border-strong px-6 text-sm font-medium text-ink-faint">
                   Not yet publicly available
                 </span>
+              ) : null}
+              {item.androidDownloadUrl && (
+                <a
+                  href={item.androidDownloadUrl}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border-strong px-5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                >
+                  Download for Android
+                </a>
+              )}
+              {item.windowsDownloadUrl && (
+                <a
+                  href={item.windowsDownloadUrl}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border-strong px-5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                >
+                  Download for Windows
+                </a>
               )}
               {item.docsUrl && <ButtonLink to={item.docsUrl} variant="secondary" size="lg">Documentation</ButtonLink>}
               {item.githubUrl && (
@@ -199,18 +215,40 @@ export default function SoftwareDetail() {
             </section>
           )}
 
-          {item.liveUrl && (
+          {(item.liveUrl || item.androidDownloadUrl || item.windowsDownloadUrl) && (
             <section aria-labelledby="launch-h" className="rounded-2xl border border-border-strong bg-surface p-8 text-center">
               <h2 id="launch-h" className="font-display text-xl font-semibold text-ink">See it in action</h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">{item.title} is live and ready to explore.</p>
-              <a
-                href={item.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-medium text-bg transition-opacity hover:opacity-90"
-              >
-                Launch App
-              </a>
+              <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
+                {item.title} is live and ready to explore{(item.androidDownloadUrl || item.windowsDownloadUrl) && ' — or install it directly'}.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                {item.liveUrl && (
+                  <a
+                    href={item.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-medium text-bg transition-opacity hover:opacity-90"
+                  >
+                    Launch App
+                  </a>
+                )}
+                {item.androidDownloadUrl && (
+                  <a
+                    href={item.androidDownloadUrl}
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border-strong px-6 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                  >
+                    Download for Android
+                  </a>
+                )}
+                {item.windowsDownloadUrl && (
+                  <a
+                    href={item.windowsDownloadUrl}
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border-strong px-6 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                  >
+                    Download for Windows
+                  </a>
+                )}
+              </div>
             </section>
           )}
         </div>

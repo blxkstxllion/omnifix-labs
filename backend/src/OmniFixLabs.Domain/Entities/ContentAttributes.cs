@@ -22,6 +22,13 @@ public class ContentAttributes
     public string? GithubUrl { get; set; }
     public string? DocsUrl { get; set; }
     public string? LiveUrl { get; set; }
+    /// <summary>Direct link to a real, externally-hosted installer (e.g. an app that ships its
+    /// own APK/EXE from its own server, like The Shop Keeper's /downloads/ path) - distinct
+    /// from SoftwareRelease/ReleaseFile, which model a file this site itself stores and serves
+    /// (not yet wired to a real upload/download endpoint). Null for projects with nothing to
+    /// install outside the browser.</summary>
+    public string? AndroidDownloadUrl { get; set; }
+    public string? WindowsDownloadUrl { get; set; }
     public string? Architecture { get; set; }
     public string? Security { get; set; }
     public string? DevStory { get; set; }

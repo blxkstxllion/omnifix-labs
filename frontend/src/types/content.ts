@@ -67,6 +67,10 @@ export interface Software extends BaseContent {
   releases: SoftwareRelease[]
   githubUrl?: string
   docsUrl?: string
+  /** Direct link to a real, externally-hosted installer - distinct from `releases`, which
+   * models a file this site itself stores (not yet wired to a real download endpoint). */
+  androidDownloadUrl?: string
+  windowsDownloadUrl?: string
   /** For web apps with nothing to download - link to the live app instead. Takes priority
    * over the releases/download flow when both a liveUrl and files are absent. */
   liveUrl?: string
