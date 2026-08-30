@@ -47,6 +47,8 @@ export interface BackendAttributes {
   githubUrl?: string | null
   docsUrl?: string | null
   liveUrl?: string | null
+  androidDownloadUrl?: string | null
+  windowsDownloadUrl?: string | null
   architecture?: string | null
   security?: string | null
   devStory?: string | null
@@ -122,6 +124,8 @@ function attributesToBackend(item: AnyContent): BackendAttributes {
         githubUrl: item.githubUrl ?? null,
         docsUrl: item.docsUrl ?? null,
         liveUrl: item.liveUrl ?? null,
+        androidDownloadUrl: item.androidDownloadUrl ?? null,
+        windowsDownloadUrl: item.windowsDownloadUrl ?? null,
         problem: item.problem ?? null,
         approach: item.solution ?? null,
         technology: item.technology ?? [],
@@ -202,6 +206,8 @@ function attributesFromBackend(kind: ContentKind, attrs: BackendAttributes): Omi
         githubUrl: attrs.githubUrl ?? undefined,
         docsUrl: attrs.docsUrl ?? undefined,
         liveUrl: attrs.liveUrl ?? undefined,
+        androidDownloadUrl: attrs.androidDownloadUrl ?? undefined,
+        windowsDownloadUrl: attrs.windowsDownloadUrl ?? undefined,
         problem: attrs.problem ?? undefined,
         solution: attrs.approach ?? undefined,
         technology: attrs.technology ?? undefined,
